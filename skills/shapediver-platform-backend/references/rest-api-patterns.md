@@ -114,7 +114,7 @@ curl -X POST "${SHAPEDIVER_PLATFORM_URL:-https://app.shapediver.com}/api/v1/doma
   -H "Content-Type: application/json" \
   -d '{
     "filters": {
-      "name[:]": "DOMAIN_NAME"
+      "name[=]": "DOMAIN_NAME"
     },
     "limit": 10
   }'
@@ -192,7 +192,7 @@ curl -X POST "${SHAPEDIVER_PLATFORM_URL:-https://app.shapediver.com}/api/v1/save
   -H "Content-Type: application/json" \
   -d '{
     "filters": {
-      "model_id[:]": "PLATFORM_MODEL_ID"
+      "model_id[=]": "PLATFORM_MODEL_ID"
     },
     "limit": 20
   }'

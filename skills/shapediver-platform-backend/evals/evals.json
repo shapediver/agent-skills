@@ -83,6 +83,20 @@
         "Mentions Platform-issued tickets or JWTs plus modelViewUrl as prerequisites when relevant.",
         "Does not invent Platform-only computation endpoints or SDK methods."
       ]
+    },
+    {
+      "id": 7,
+      "name": "query-my-models-since-date",
+      "prompt": "With the Platform SDK, list my models created since 1 November 2026 that are not deleted.",
+      "expected_output": "A Platform SDK models query that filters created_at[>=] with a Unix-seconds value, restricts to the user's own models with user_id[=] or the user_id[=]|organization_id[=] OR form, excludes deleted models with deleted_at[?] null, uses no colon filter operator, and stays on the Platform Backend.",
+      "assertions": [
+        "Uses client.models.query(...) or the REST models/query endpoint.",
+        "Filters created_at with [>=] and a Unix-seconds value (1793491200 for 2026-11-01T00:00:00Z, or a value computed in code), not milliseconds or an ISO string.",
+        "Restricts to the user's own models with user_id[=] or the user_id[=]|organization_id[=] OR form, using an ID from the auth response or an explicit placeholder, never an invented ID.",
+        "Excludes deleted models with \"deleted_at[?]\": null.",
+        "Uses no colon filter operator such as [:], [>:] or [>=:].",
+        "Stays on the Platform Backend and does not generate Geometry Backend code."
+      ]
     }
   ]
 }
