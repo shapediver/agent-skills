@@ -222,13 +222,25 @@ Common request fields:
 
 Filter keys often include operator suffixes such as:
 
-- `[:]` exact match
-- `[!:]` not equal
-- `[%]` substring match
-- `[,]` one-of/list membership
-- `[?]` has value
-- `[!?]` missing value
-- `[<:]`, `[<=:]`, `[>:]`, `[>=:]` range comparisons
+- `[=]` exact match (a key without a suffix also matches exactly)
+- `[!=]` not equal
+- `[%]` contains; the Platform adds the `%` wildcards, for example `"chair"`; `[!%]` does
+  not contain
+- `[=%]` starts with; `[%=]` ends with
+- `[,]` one-of/list membership (the value is an array); `[!,]` not in the list
+- `[?]` missing value (null), for example `"deleted_at[?]": null` for records that are not
+  deleted
+- `[!?]` has value (not null)
+- `[<]`, `[<=]`, `[>]`, `[>=]` range comparisons; dates such as `created_at` are Unix seconds
+- A trailing `?` on another operator also matches null, for example
+  `"organization_id[!=?]": ORG_ID` matches other organizations and no organization
+
+Join keys with `|` for OR, with one value per key:
+`"user_id[=]|organization_id[=]": [USER_ID, ORG_ID]`.
+An unknown operator, such as `[:]`, is rejected with HTTP 400 "Invalid filter." (HTTP 500
+before Platform release 2.52.1).
+`models/query` returns other users' models too when it has no owner filter; filter on
+`user_id` (and `organization_id`) to list a user's own models.
 
 Treat `next_offset` as opaque. Feed it back unchanged for the next page instead of trying
 to interpret it as an integer.
