@@ -224,8 +224,8 @@ Filter keys often include operator suffixes such as:
 
 - `[=]` exact match (a key without a suffix also matches exactly)
 - `[!=]` not equal
-- `[%]` contains; the Platform adds the `%` wildcards, for example `"chair"`; `[!%]` does
-  not contain
+- `[%]` contains: `"name[%]": "chair"` matches names that contain "chair". Send the plain
+  text; the Platform adds the `%` wildcards. `[!%]` does not contain
 - `[=%]` starts with; `[%=]` ends with
 - `[,]` one-of/list membership (the value is an array); `[!,]` not in the list
 - `[?]` missing value (null), for example `"deleted_at[?]": null` for records that are not
@@ -237,8 +237,9 @@ Filter keys often include operator suffixes such as:
 
 Join keys with `|` for OR, with one value per key:
 `"user_id[=]|organization_id[=]": [USER_ID, ORG_ID]`.
-An unknown operator, such as `[:]`, is rejected with HTTP 400 "Invalid filter." (HTTP 500
-before Platform release 2.52.1).
+
+An unknown operator, such as `[:]`, is rejected with HTTP 400 "Invalid filter."
+
 `models/query` returns other users' models too when it has no owner filter; filter on
 `user_id` (and `organization_id`) to list a user's own models.
 
